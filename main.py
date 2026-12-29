@@ -2,8 +2,7 @@ def greet(name):
     return f"Hello, {name}!"
 
 def is_even(n):
-    if n % 2 == 0:
-        return True
+    return n % 2 == 0
 print(greet("Julia"))
 
 print(is_even(5))
