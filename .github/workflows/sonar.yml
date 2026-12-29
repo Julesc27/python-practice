@@ -11,6 +11,14 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+
+      - name: Check token
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          echo "Token length: ${#SONAR_TOKEN}"
+          curl -s -u "$SONAR_TOKEN:" https://sonarcloud.io/api/authentication/validate
+
       - uses: SonarSource/sonarqube-scan-action@v8
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
